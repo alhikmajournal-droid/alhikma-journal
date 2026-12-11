@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مجلة الحكمة V15 - إشعارات واتساب فقط</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial} body{background:#f1f5f9;margin:0;padding:12px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #0001}
+h2{margin:0 0 8px;color:#0f3d2e} h3{margin:14px 0 8px;color:#0f3d2e}
+label{display:block;font-size:13px;font-weight:bold;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{background:#0f7a55;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:bold;cursor:pointer;margin-top:8px}
+button.wa{background:#25D366} button.sec{background:#eee;color:#222} button.small{width:auto;padding:7px 12px;font-size:12px;margin:2px}
+button.del{background:#e11d48;width:auto;padding:7px 10px;font-size:12px}
+.hidden{display:none} .subBox{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="login" class="card" style="max-width:400px;margin:80px auto;text-align:center">
+<h2>مجلة الحكمة للعلوم</h2><p>V15 - إشعارات واتساب فقط</p>
+<input id="pass" type="password" placeholder="1234" style="direction:ltr;text-align:left">
+<button onclick="login()">دخول</button>
+</div>
+<div id="main" class="hidden">
+<div class="card"><h2>أهلاً بك 👋</h2><p>البحوث: <b id="c1">0</b> | المحكمين: <b id="c2">0</b></p></div>
+<div class="card"><h3>📝 إضافة بحث جديد</h3>
+<label>عنوان البحث</label><input id="tTitle" placeholder="عنوان البحث">
+<label>اسم الباحث</label><input id="tAuthor" placeholder="اسم الباحث">
+<label>واتساب الباحث - مهم عشان يجيه إشعار النتيجة</label><input id="tPhone" placeholder="777000000" style="direction:ltr;text-align:left">
+<label>1- القسم الرئيسي</label><select id="tMain" onchange="onMainChange('t')"></select>
+<div class="subBox"><label>2- القسم الفرعي</label><select id="tSub"></select></div>
+<label>📄 رابط ملف البحث</label><input id="tFile" placeholder="https://drive.google.com/..." style="direction:ltr;text-align:left">
+<label>📝 ملخص البحث</label><textarea id="tAbstract" rows="3"></textarea>
+<button onclick="addResearch()">إضافة البحث ✅</button><div id="waBox"></div>
+</div>
+<div class="card"><h3>👨‍🏫 إضافة محكّم + حساب</h3>
+<label>اسم المحكّم</label><input id="rName" placeholder="د. محمد أحمد">
+<label>1- القسم الرئيسي</label><select id="rMain" onchange="onMainChange('r')"></select>
+<div class="subBox"><label>2- القسم الفرعي</label><select id="rSub"></select></div>
+<label>واتساب المحكّم - مهم عشان يجيه إشعار البحث</label><input id="rPhone" placeholder="777000000" style="direction:ltr;text-align:left">
+<label>👤 اسم المستخدم</label><input id="rUser" placeholder="dr.ahmed" style="direction:ltr;text-align:left">
+<label>🔑 كلمة المرور</label><input id="rPass" placeholder="1234" style="direction:ltr;text-align:left">
+<button onclick="addReviewer()">إضافة المحكّم ✅</button><div id="revWaBox"></div>
+</div>
+<div class="card"><h3>📚 البحوث + إشعارات واتساب</h3><div id="list"></div></div>
+<div class="card"><h3>👨‍🏫 المحكمين</h3><div id="revList"></div></div>
+</div>
+<script>
+const CATS={
+"الشريعة":["الفقه","أصول الفقه","العقيدة","الحديث","التفسير"],
+"القانون":["القانون العام","القانون الخاص","القانون الدولي","القانون التجاري","القانون الجنائي"],
+"التربية":["المناهج","الإدارة التربوية","التربية الخاصة","رياض الأطفال"],
+"الهندسة":["الهندسة المدنية","الهندسة المعمارية","الهندسة الكهربائية","الهندسة الميكانيكية","هندسة الحاسوب","هندسة الاتصالات","هندسة النفط والغاز"],
+"الحاسوب":["علوم الحاسوب","تقنية المعلومات","الأمن السيبراني","الذكاء الاصطناعي","الشبكات"],
+"الطب":["الطب العام","الباطنية","الجراحة العامة","طب الأطفال","النساء والولادة","الخصوبة وأطفال الأنابيب","المسالك البولية","أمراض الكلى","أمراض القلب","الأورام والسرطان","أمراض الدم","الغدد الصماء والسكري","الجهاز الهضمي","الطب النفسي","طب العيون","الأنف والأذن والحنجرة"],
+"طب الأسنان":["طب الأسنان العام","تقويم الأسنان","زراعة الأسنان"],
+"الصيدلة":["الصيدلة السريرية","الصيدلة الصناعية","علم العقاقير"],
+"العلوم الصحية":["التمريض","المختبرات","العلاج الطبيعي","الأشعة"],
+"الزراعة والبيطرة":["الإنتاج النباتي","الإنتاج الحيواني","الطب البيطري"]
+};
+function login(){ let v=document.getElementById('pass').value.trim(); if(v==="1234"||v==="alhikma2026"){ document.getElementById('login').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); initCats(); load(); } else alert("خطأ"); }
+function cleanPhone(p){ p=(p||"").trim().replace(/[\s+]/g,""); if(p.startsWith("00")) p=p.slice(2); if(p.startsWith("0")) p="967"+p.slice(1); return p; }
+function initCats(){ let o=Object.keys(CATS).map(k=>`<option>${k}</option>`).join(""); document.getElementById('tMain').innerHTML=o; document.getElementById('rMain').innerHTML=o; onMainChange('t'); onMainChange('r'); }
+function onMainChange(p){ let m=document.getElementById(p+'Main').value; document.getElementById(p+'Sub').innerHTML=CATS[m].map(s=>`<option>${s}</option>`).join(""); }
+function getSpec(p){ return document.getElementById(p+'Main').value+" - "+document.getElementById(p+'Sub').value; }
+function save(){ localStorage.setItem('hikma_reviewers',JSON.stringify(reviewers)); localStorage.setItem('hikma_researches',JSON.stringify(researches)); }
+function load(){ try{ reviewers=JSON.parse(localStorage.getItem('hikma_reviewers')||'[]'); researches=JSON.parse(localStorage.getItem('hikma_researches')||'[]'); }catch(e){ reviewers=[]; researches=[]; } renderAll(); }
+let researches=[], reviewers=[];
+function addReviewer(){
+  let n=document.getElementById('rName').value.trim(); let spec=getSpec('r'); let p=cleanPhone(document.getElementById('rPhone').value); let u=document.getElementById('rUser').value.trim(); let pw=document.getElementById('rPass').value.trim();
+  if(!n||!u||!pw){ alert("اكمل البيانات"); return; }
+  reviewers.push({n,s:spec,p,u,pw,count:0}); save(); renderAll();
+  document.getElementById('revWaBox').innerHTML=`<p>تم إنشاء حساب <b>${u} / ${pw}</b></p><a target="_blank" href="https://wa.me/${p}?text=${encodeURIComponent("أهلاً د. "+n+" حسابك في مجلة الحكمة: "+u+" / "+pw+" - ادخل من reviewer3.html")}"><button class="wa">📩 إرسال الحساب واتساب للمحكم</button></a>`;
+}
+function addResearch(){
+  let title=document.getElementById('tTitle').value||"بحث تجريبي"; let author=document.getElementById('tAuthor').value.trim(); let phone=cleanPhone(document.getElementById('tPhone').value); let spec=getSpec('t'); let file=document.getElementById('tFile').value.trim(); let abs=document.getElementById('tAbstract').value.trim();
+  let num="HIK-"+(1001+researches.length); researches.push({num,title,author,phone,spec,file,abstract:abs,status:"بانتظار التعيين",rev:"- لا يوجد -"}); save(); renderAll();
+  document.getElementById('waBox').innerHTML=`<p>تم إضافة البحث <b>${num}</b></p>`;
+}
+function assign(idx){
+  let sel=document.getElementById('sel'+idx); if(!sel.value){ alert("اختر محكم أولاً"); return; }
+  let rv=reviewers[sel.value]; let r=researches[idx];
+  r.rev=rv.n; r.revUser=rv.u; r.status="مرسل للمحكم - بانتظار التحكيم"; rv.count++; save(); renderAll();
+  let msg=`🔔 إشعار من مجلة الحكمة للعلوم%0A%0Aأهلاً د. ${rv.n} 👋%0Aعندك بحث جديد لازم تحكم عليه%0A%0Aرقم البحث: ${r.num}%0Aعنوان البحث: ${r.title}%0Aالتخصص: ${r.spec}%0Aالملخص: ${r.abstract||""}%0Aرابط البحث: ${r.file||""}%0A%0Aادخل بحسابك الآن:%0Aاسم المستخدم: ${rv.u}%0Aكلمة المرور: ${rv.pw}%0Aالرابط: reviewer3.html%0A%0Aالرجاء التحكيم خلال 7 أيام 🙏`;
+  window.open(`https://wa.me/${rv.p}?text=${msg}`,'_blank');
+}
+function remindReviewer(idx){
+  let r=researches[idx]; let rv=reviewers.find(x=>x.u===r.revUser); if(!rv){ alert("لم يتم تعيين محكم"); return; }
+  let msg=`🔔 تذكير من مجلة الحكمة%0Aأهلاً د. ${rv.n} باقي ما حكمت البحث%0Aرقم البحث: ${r.num} - ${r.title}%0Aادخل بحسابك ${rv.u} في reviewer3.html وحكم عليه`;
+  window.open(`https://wa.me/${rv.p}?text=${msg}`,'_blank');
+}
+function notifyAuthor(idx){
+  let r=researches[idx]; if(!r.reviewDecision){ alert("المحكم لسه ما حكم على هذا البحث"); return; }
+  if(!r.phone){ alert("ما عندنا واتساب الباحث"); return; }
+  let msg=`📚 نتيجة تحكيم بحثك - مجلة الحكمة%0A%0Aأهلاً ${r.author||"باحثنا"} 👋%0Aرقم البحث: ${r.num}%0Aعنوان البحث: ${r.title}%0A%0Aالنتيجة: ${r.reviewDecision}%0Aملاحظة المحكم: ${r.reviewNote||"لا توجد ملاحظة"}%0A%0Aشكراً لثقتك في مجلة الحكمة 🙏`;
+  window.open(`https://wa.me/${r.phone}?text=${msg}`,'_blank');
+}
+function renderAll(){
+  document.getElementById('c1').innerText=researches.length; document.getElementById('c2').innerText=reviewers.length;
+  document.getElementById('revList').innerHTML=reviewers.map(r=>`<div style="border-bottom:1px solid #eee;padding:8px">${r.n} - ${r.s} - <b>${r.u} / ${r.pw}</b> - واتساب: ${r.p}</div>`).join("")||"لا يوجد";
+  document.getElementById('list').innerHTML=researches.map((r,idx)=>{
+    let opts=reviewers.map((rv,i)=>`<option value="${i}">${rv.n} - ${rv.s}</option>`).join("");
+    return `<div class="card" style="border:1px solid #eee">
+    <b>${r.num}</b> - ${r.title}<br>الباحث: ${r.author||"-"} - واتساب: ${r.phone||"-"}<br>التخصص: ${r.spec}<br>المحكم: ${r.rev} - الحالة: <b>${r.status}</b><br>قرار المحكم: <b>${r.reviewDecision||"لسه ما حكم"}</b><br>ملاحظة المحكم: ${r.reviewNote||"-"}
+    <br><select id="sel${idx}"><option value="">اختر محكم</option>${opts}</select>
+    <button class="small wa" onclick="assign(${idx})">📩 تعيين + إشعار المحكم واتساب 🔔</button>
+    <button class="small wa" onclick="remindReviewer(${idx})">🔔 تذكير المحكم واتساب</button>
+    <button class="small wa" onclick="notifyAuthor(${idx})">📩 إرسال النتيجة للباحث واتساب</button>
+    </div>`;
+  }).join("")||"لا يوجد بحوث";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة المحكّم - مجلة الحكمة</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial} body{background:#f1f5f9;margin:0;padding:12px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #0001}
+h2{margin:0 0 8px;color:#0f3d2e} label{display:block;font-size:13px;font-weight:bold;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{background:#0f7a55;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:bold;cursor:pointer;margin-top:8px}
+button.sec{background:#eee;color:#222} .hidden{display:none}
+.bell{background:#fee2e2;color:#991b1b;padding:14px;border-radius:10px;font-weight:bold;text-align:center;font-size:16px}
+</style>
+</head>
+<body>
+<div id="login" class="card" style="max-width:400px;margin:60px auto;text-align:center">
+<h2>بوابة المحكّم 👨‍🏫</h2><p>مجلة الحكمة للعلوم</p>
+<p style="background:#fef3c7;padding:10px;border-radius:10px;font-size:13px">للتجربة:<br>اسم المستخدم: <b>dr.ahmed</b><br>كلمة المرور: <b>1234</b></p>
+<label style="text-align:right">اسم المستخدم</label><input id="u" placeholder="dr.ahmed" style="direction:ltr;text-align:left">
+<label style="text-align:right">كلمة المرور</label><input id="p" type="password" placeholder="1234" style="direction:ltr;text-align:left">
+<button onclick="login()">دخول</button>
+</div>
+<div id="main" class="hidden">
+<div class="card"><h2>أهلاً د. <span id="revName"></span> 👋</h2><p>تخصصك: <b id="revSpec"></b></p>
+<div id="notifyBox"></div>
+<button class="sec" onclick="location.reload()">تحديث الصفحة 🔄</button>
+</div>
+<div id="myList"></div>
+</div>
+<script>
+let me=null, researches=[], reviewers=[];
+function login(){
+  let u=document.getElementById('u').value.trim(); let p=document.getElementById('p').value.trim();
+  reviewers=JSON.parse(localStorage.getItem('hikma_reviewers')||'[]');
+  researches=JSON.parse(localStorage.getItem('hikma_researches')||'[]');
+  // ✅ حساب تجريبي جاهز، يشتغل حتى لو ما أضفته في الأدمن
+  if(reviewers.length===0){
+    reviewers=[{n:"أحمد",s:"الطب - المسالك البولية",p:"967777000000",u:"dr.ahmed",pw:"1234",count:0}];
+    localStorage.setItem('hikma_reviewers',JSON.stringify(reviewers));
+  }
+  if(researches.length===0){
+    researches=[{num:"HIK-1001",title:"بحث تجريبي - المسالك البولية",author:"باحث تجريبي",phone:"967777000000",spec:"الطب - المسالك البولية",file:"",abstract:"هذا بحث تجريبي للتجربة",status:"مرسل للمحكم - بانتظار التحكيم",rev:"أحمد",revUser:"dr.ahmed"}];
+    localStorage.setItem('hikma_researches',JSON.stringify(researches));
+  }
+  me=reviewers.find(r=>r.u===u && r.pw===p);
+  if(!me){ alert("اسم المستخدم أو كلمة المرور خطأ - جرب dr.ahmed / 1234"); return; }
+  document.getElementById('login').classList.add('hidden'); document.getElementById('main').classList.remove('hidden');
+  document.getElementById('revName').innerText=me.n; document.getElementById('revSpec').innerText=me.s; renderMine();
+}
+function renderMine(){
+  let mine=researches.filter(r=> r.revUser===me.u || r.rev===me.n);
+  let pending=mine.filter(r=> !r.reviewDecision);
+  if(pending.length>0){
+    document.getElementById('notifyBox').innerHTML=`<div class="bell">🔔 عندك ${pending.length} بحث جديد لازم تحكم عليه!</div>`;
+  } else {
+    document.getElementById('notifyBox').innerHTML=`<div style="background:#dcfce7;padding:12px;border-radius:10px;text-align:center;font-weight:bold;color:#166534">✅ لا يوجد بحوث جديدة</div>`;
+  }
+  if(mine.length===0){ document.getElementById('myList').innerHTML="<div class='card' style='text-align:center'>لا يوجد بحوث معينة لك الآن</div>"; return; }
+  document.getElementById('myList').innerHTML=mine.map(r=>`
+  <div class="card">
+  <h2>${r.num} - ${r.title}</h2><p>التخصص: <b>${r.spec}</b> | الحالة: <b>${r.status||""}</b></p>
+  <h3>📝 ملخص البحث</h3><p>${r.abstract||"لا يوجد ملخص"}</p>
+  ${r.file?`<a target="_blank" href="${r.file}"><button>📄 فتح ملف البحث كامل</button></a>`:"<p>لم يتم إرفاق رابط - بحث تجريبي</p>"}
+  <h3>📝 تقييمك</h3>
+  <label>قرارك</label><select id="dec_${r.num}"><option>✅ قبول</option><option>⚠️ قبول مع تعديل</option><option>❌ رفض</option></select>
+  <label>ملاحظاتك</label><textarea id="note_${r.num}" rows="4" placeholder="اكتب ملاحظاتك..."></textarea>
+  <button onclick="sendReview('${r.num}')">إرسال التقييم ✅</button><div id="done_${r.num}"></div>
+  </div>`).join("");
+}
+function sendReview(num){
+  let dec=document.getElementById('dec_'+num).value; let note=document.getElementById('note_'+num).value;
+  researches=JSON.parse(localStorage.getItem('hikma_researches')||'[]');
+  let idx=researches.findIndex(r=>r.num===num); if(idx>=0){ researches[idx].status=dec; researches[idx].reviewDecision=dec; researches[idx].reviewNote=note; localStorage.setItem('hikma_researches',JSON.stringify(researches)); }
+  document.getElementById('done_'+num).innerHTML=`<p style="background:#e6f4ec;padding:10px;border-radius:10px;text-align:center">تم إرسال تقييمك ✅ - ${dec}</p>`;
+}
+</script>
+</body>
+</html>
