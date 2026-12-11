@@ -3,95 +3,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مجلة الحكمة العلمية</title>
+<title>مجلة الحكمة الدولية للعلوم الإنسانية والاجتماعية | Al-Hikmah International Journal</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma;background:#eef1f6;color:#222;line-height:1.8}
-header{background:#0f2a44;color:#fff;padding:22px;text-align:center;border-bottom:5px solid #d4af37}
-header .logo{font-size:42px}header h1{color:#d4af37;margin:5px 0;font-size:28px}
-header p{margin:3px;color:#ddd}
-nav{background:#fff;padding:10px;text-align:center;position:sticky;top:0;box-shadow:0 2px 8px #0002}
-nav a{color:#0f2a44;font-weight:bold;text-decoration:none;margin:0 6px;font-size:13px}
-.hero{background:linear-gradient(135deg,#0f2a44,#1a4a7a);color:#fff;margin:12px;padding:20px;border-radius:14px;text-align:center}
-.hero h2{color:#d4af37}
-section{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}
-h2{color:#0f2a44;border-bottom:3px solid #d4af37;padding-bottom:6px}
-label{display:block;font-weight:bold;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px}button{width:100%;background:#0f2a44;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px}.g{background:#d4af37;color:#000}.gr{background:#1a7a3a}.r{background:#b00020}.card{border:1px solid #eee;padding:12px;border-radius:10px;margin:8px 0;background:#f9fbff}.small{font-size:13px;color:#555}.box{background:#fff8e1;border:1px solid #f0d48a;padding:12px;border-radius:10px;margin-top:12px}
-.depts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dept{background:#0f2a44;color:#fff;padding:10px;border-radius:10px;text-align:center;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial;background:#f4f6f8;color:#222;line-height:1.9}
+header{background:#0b3d5e;color:#fff;padding:22px 15px;text-align:center;position:sticky;top:0;z-index:99}
+header h1{font-size:24px} header p{opacity:.9;font-size:14px}
+nav{background:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px;border-bottom:2px solid #0b3d5e;position:sticky;top:92px;z-index:98}
+nav a{background:#eef3f6;color:#0b3d5e;text-decoration:none;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+nav a:hover{background:#0b3d5e;color:#fff}
+.wrap{max-width:1060px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #0001}
+.card h2{color:#0b3d5e;border-bottom:2px solid #d9a441;padding-bottom:8px;margin-bottom:12px;font-size:19px}
+.card h3{color:#0b3d5e;margin:12px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{border:1px solid #e5e5e5;border-radius:12px;padding:13px;background:#fbfbfb}
+.box b{color:#0b3d5e} .box small{color:#555}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;margin:6px 0;font-family:inherit}
+button{background:#0b3d5e;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+button.gold{background:#d9a441;color:#222}
+.btn{display:inline-block;background:#0b3d5e;color:#fff;padding:9px 14px;border-radius:10px;text-decoration:none;font-weight:bold}
+.tag{display:inline-block;background:#fff3d6;padding:3px 9px;border-radius:20px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px} th,td{border:1px solid #ddd;padding:9px;text-align:right} th{background:#0b3d5e;color:#fff}
+.hidden{display:none} .ok{background:#e6f7e6;padding:10px;border-radius:10px} .warn{background:#fff3d6;padding:10px;border-radius:10px}
+footer{background:#0b3d5e;color:#fff;text-align:center;padding:20px;margin-top:20px}
+ul{padding-right:20px}
 </style>
 </head>
 <body>
-<header><div class="logo">📖</div><h1>مجلة الحكمة العلمية</h1><p>AL-HIKMA JOURNAL | مجلة إلكترونية دولية للبحوث المحكمة</p><p>رئيس التحرير: <span id="chiefTop">د. أحمد البحيري</span></p></header>
-<nav><a href="#about">عن المجلة</a><a href="#deptsSec">الأقسام</a><a href="#board">هيئة التحرير</a><a href="#submit">إرسال بحث</a><a href="#reviewer">دخول المحكم</a><a href="#archive">الأرشيف</a><a href="#admin">لوحة التحكم</a></nav>
-<div class="hero"><h2>مرحبا بكم في مجلة الحكمة العلمية</h2><p>ننشر بحوثا محكمة في جميع التخصصات - رسوم رمزية - تحكيم سريع</p><p id="countdown" style="font-weight:bold;color:#ffe27a">العداد سيظهر بعد تحديد الموعد</p></div>
-<section id="about"><h2>عن المجلة</h2><p>مجلة الحكمة مجلة إلكترونية دولية للبحوث المحكمة. تهدف لنشر المعرفة وخدمة الباحثين في اليمن والوطن العربي والعالم.</p><label>موعد نشر العدد القادم</label><div id="pubText">سيتم تحديده قريبا</div><label>آخر موعد لاستلام البحوث</label><div id="deadText">سيتم تحديده قريبا</div></section>
-<section id="deptsSec"><h2>الأقسام العلمية - 15 قسم</h2><div class="depts" id="deptsShow"></div></section>
-<section id="board"><h2>هيئة التحرير والتحكيم</h2><div class="card"><b>رئيس التحرير:</b> <span id="chiefName">د. أحمد البحيري</span><br><b>التخصص:</b> <span id="chiefSpec">العلوم الإسلامية</span><br><span id="chiefBio">رئيس تحرير مجلة الحكمة العلمية.</span></div><h3>أعضاء هيئة التحرير</h3><div id="membersList"><p class="small">لا يوجد أعضاء بعد - سيتم جمع هيئة التحكيم قريبا.</p></div></section>
-<section id="submit"><h2>إرسال بحث</h2>
-<label>اسم الباحث *</label><input id="author" placeholder="اسمك الكامل">
-<label>عنوان البحث *</label><input id="title" placeholder="عنوان البحث">
-<label>القسم - 15 قسم بالترتيب *</label><select id="mainDept" onchange="updateSub()"><option value="">اختر القسم</option></select>
-<label>التخصص الدقيق - كامل *</label><select id="subDept" onchange="showFee()"><option value="">اختر القسم الكبير أولا</option></select>
-<label>رسوم النشر</label><div id="feeShow" style="font-weight:bold">اختر التخصص لعرض الرسوم</div>
-<label>رقم الواتساب *</label><input id="phone" placeholder="777123456">
-<label>الإيميل *</label><input id="email" placeholder="example@gmail.com">
-<label>رابط ملف البحث</label><input id="link" placeholder="الصق رابط الملف">
-<label>ملخص البحث</label><textarea id="abstract" rows="3"></textarea>
-<label>طريقة الدفع</label><select id="payMethod"><option>الكريمي</option><option>ويسترن يونيون</option></select>
-<label>رقم الحوالة / رابط الإيصال</label><input id="payProof" placeholder="رقم الحوالة - اختياري">
-<button onclick="sendWhats()">إرسال عبر واتساب</button><button class="g" onclick="sendMail()">إرسال عبر إيميل</button><p class="small" id="sendResult"></p></section>
-<section id="reviewer"><h2>دخول المحكم</h2><p class="small">المحكم يدخل بيوزره وكلمة السر، يطلع له فقط بحوث تخصصه.</p><label>اسم المستخدم</label><input id="revUser" placeholder="مثال: dr.ali"><label>كلمة المرور</label><input id="revPass" type="password"><button onclick="reviewerLogin()">دخول المحكم</button><div id="reviewerArea"></div></section>
-<section id="archive"><h2>الأرشيف</h2><div class="card"><b>المجلد 1 - العدد 1</b><br><span class="small">قريبا - بعد اكتمال هيئة التحكيم</span></div><div class="card"><b>المجلد 1 - العدد 2</b><br><span class="small">قريبا</span></div></section>
-<section id="admin"><h2>لوحة التحكم - رئيس التحرير فقط</h2>
-<div id="chiefLoginBox" class="box"><label>يوزر رئيس التحرير</label><input id="chiefUser" placeholder="ahmed"><label>كلمة السر</label><input id="chiefPass" type="password" placeholder="hikma2026"><button onclick="chiefLogin()">دخول رئيس التحرير</button><p id="chiefMsg"></p></div>
-<div id="chiefPanels" style="display:none">
-<div class="box"><h3>1- رئيس التحرير</h3><label>اسم رئيس التحرير</label><input id="aChiefName" value="د. أحمد البحيري"><label>تخصص رئيس التحرير</label><input id="aChiefSpec" value="العلوم الإسلامية"><label>نبذة</label><textarea id="aChiefBio">رئيس تحرير مجلة الحكمة العلمية.</textarea><button onclick="saveChief()">حفظ رئيس التحرير</button><button class="r" onclick="deleteChief()">حذف رئيس التحرير</button></div>
-<div class="box"><h3>2- إضافة محكم</h3><label>اسم المحكم</label><input id="mName" placeholder="اسم المحكم"><label>التخصص الدقيق</label><input id="mSpec" placeholder="مثال: هندسة اتصالات"><label>الإيميل</label><input id="mEmail"><label>واتساب</label><input id="mPhone" placeholder="واتساب المحكم"><label>يوزر المحكم</label><input id="mUser" placeholder="dr.ali"><label>كلمة سر المحكم</label><input id="mPass"><button onclick="addMember()">إضافة المحكم + تجهيز دعوة</button><div id="inviteBox"></div><div id="adminMembers"></div></div>
-<div class="box"><h3>3- الرسوم وموعد النشر</h3><label>موعد نشر العدد</label><input id="aPublish" type="date"><label>آخر موعد لاستلام البحوث</label><input id="aDeadline" type="date"><div id="feesBox"></div><button onclick="saveFeesDates()">حفظ الرسوم والمواعيد</button></div>
-</div></section>
-<footer style="text-align:center;padding:20px;color:#666">مجلة الحكمة © 2026 - alhikmajournal@gmail.com</footer>
+<header>
+<h1>مجلة الحكمة الدولية للعلوم الإنسانية والاجتماعية</h1>
+<p>Al-Hikmah International Journal of Humanities and Social Sciences | مجلة علمية محكمة | ISSN: قيد التخصيص</p>
+<p>دورية النشر: 4 أعداد سنوياً | اللغات: العربية - الإنجليزية</p>
+</header>
+<nav>
+<a href="#about">عن المجلة</a><a href="#board">هيئة التحرير</a><a href="#sections">الأقسام</a><a href="#guide">إرشادات المؤلفين</a><a href="#submit">إرسال بحث</a><a href="#review">التحكيم</a><a href="#fees">الرسوم</a><a href="#ethics">أخلاقيات النشر</a><a href="#archive">الأرشيف</a><a href="#admin">لوحة التحكم</a><a href="#contact">التواصل</a>
+</nav>
+<div class="wrap">
+
+<div class="card" id="about"><h2>1 - عن المجلة</h2>
+<p><b>مجلة الحكمة الدولية</b> مجلة علمية محكمة تنشر البحوث الأصلية في العلوم الإنسانية والاجتماعية. تهدف إلى خدمة الباحثين في الوطن العربي والعالم، ونشر المعرفة الرصينة، ودعم البحث العلمي.</p>
+<p><b>نطاق النشر:</b> البحوث النظرية والميدانية والتطبيقية والدراسات المقارنة ومراجعات الأدبيات.</p>
+<p><b>دورية النشر:</b> 4 أعداد في السنة: مارس - يونيو - سبتمبر - ديسمبر.</p><span class="tag">محكمة</span> <span class="tag">دولية</span> <span class="tag">مفتوحة الوصول</span></div>
+
+<div class="card" id="board"><h2>2 - هيئة التحرير</h2>
+<div class="grid">
+<div class="box"><b>رئيس التحرير</b><br>أ.د. أحمد البحيري<br><small>التخصص: التربية - المناهج وطرق التدريس</small></div>
+<div class="box"><b>نائب رئيس التحرير</b><br>د. عضو هيئة تحرير<br><small>التخصص: العلوم الاجتماعية</small></div>
+<div class="box"><b>مدير التحرير</b><br>د. عضو هيئة تحرير<br><small>التخصص: اللغة العربية</small></div>
+<div class="box"><b>عضو هيئة تحرير</b><br>د. محكم<br><small>التخصص: القانون</small></div>
+</div></div>
+
+<div class="card" id="sections"><h2>3 - الأقسام العلمية - 15 قسم - مفصلة كاملة</h2>
+<div class="grid" id="sectionsGrid"></div></div>
+
+<div class="card" id="guide"><h2>4 - إرشادات المؤلفين / شروط النشر</h2>
+<h3>شروط قبول البحث:</h3>
+<ul>
+<li>أن يكون البحث أصيلاً ولم ينشر من قبل.</li>
+<li>عدد الصفحات: من 10 إلى 25 صفحة.</li>
+<li>الخط: Traditional Arabic - العناوين 16 - المتن 14 - الهوامش 12.</li>
+<li>التوثيق: APA - الإصدار السابع.</li>
+<li>نسبة الاقتباس المسموحة: أقل من 20%.</li>
+<li>ملخص عربي وإنجليزي + 5 كلمات مفتاحية.</li>
+<li>إرفاق السيرة الذاتية المختصرة للباحث.</li>
+</ul>
+<h3>بنية البحث:</h3><p>مقدمة - مشكلة البحث - أهداف - منهجية - نتائج - مناقشة - توصيات - مراجع.</p></div>
+
+<div class="card" id="submit"><h2>5 - إرسال بحث</h2>
+<form onsubmit="submitPaper(event)">
+<input id="aName" placeholder="اسم الباحث الكامل *" required>
+<input id="aTitle" placeholder="عنوان البحث *" required>
+<select id="aSec" required></select>
+<input id="aSpec" placeholder="التخصص الدقيق *" required>
+<textarea id="aAbs" placeholder="ملخص البحث *" required></textarea>
+<input id="aKey" placeholder="الكلمات المفتاحية">
+<input id="aLink" placeholder="رابط ملف البحث PDF / Word *" required>
+<input id="aWa" placeholder="رقم واتساب *">
+<input id="aMail" placeholder="البريد الإلكتروني *">
+<button>إرسال البحث للتحكيم</button>
+</form><div id="submitMsg"></div>
+<p style="margin-top:10px"><b>بعد الإرسال:</b> يصل البحث للمحكم المختص، ويتم إشعار الباحث بالنتيجة.</p></div>
+
+<div class="card" id="review"><h2>6 - التحكيم العلمي</h2>
+<p>التحكيم مزدوج مخفي. مدة التحكيم: 14 - 21 يوم. قرار المحكم: مقبول - مقبول مع تعديل - مرفوض.</p>
+<h3>دخول المحكم / المحرر</h3>
+<input id="revUser" placeholder="اسم المستخدم: reviewer">
+<input id="revPass" type="password" placeholder="كلمة المرور: 1234">
+<button onclick="loginReviewer()">دخول</button>
+<div id="revArea" class="hidden" style="margin-top:12px"><b>بحوث بانتظار التحكيم:</b><div id="revList"></div></div>
+<div class="warn" style="margin-top:10px">بيانات تجريبية: المستخدم <b>reviewer</b> - كلمة المرور <b>1234</b> | رئيس التحرير: <b>editor</b> / <b>1234</b></div></div>
+
+<div class="card" id="fees"><h2>7 - الرسوم والدفع</h2>
+<table><tr><th>القسم</th><th>رسوم التحكيم</th><th>رسوم النشر</th></tr><tbody id="feesBody"></tbody></table>
+<h3>طرق الدفع:</h3><p>الكريمي - ويسترن يونيون - حوالة بنكية. بعد الدفع أرسل صورة الإيصال + رقم الحوالة على واتساب المجلة.</p>
+<label>رقم الحوالة / الإيصال</label><input id="payNum" placeholder="اكتب رقم الحوالة"><button onclick="alert('تم استلام رقم الحوالة، شكرا لك')">تأكيد الدفع</button></div>
+
+<div class="card" id="ethics"><h2>8 - أخلاقيات النشر</h2><ul>
+<li>يمنع النشر المزدوج والسرقة العلمية منعاً باتاً.</li>
+<li>الباحث مسؤول عن أصالة بحثه ودقة بياناته.</li>
+<li>المحكم يلتزم بالسرية وعدم استخدام البحث لأغراض شخصية.</li>
+<li>جميع الحقوق محفوظة للمجلة بعد النشر مع بقاء حق الباحث في الاستشهاد بعمله.</li>
+<li>في حال ثبوت مخالفة يتم سحب البحث من الأرشيف.</li>
+</ul></div>
+
+<div class="card" id="archive"><h2>9 - الأرشيف / الأعداد المنشورة</h2>
+<div id="archiveList"></div>
+<div id="emptyArchive" class="warn">لم يتم نشر أي عدد بعد. عند نشر أول بحث سيظهر هنا مباشرة.</div></div>
+
+<div class="card" id="admin"><h2>10 - لوحة التحكم - رئيس التحرير - النشر</h2>
+<input id="adminUser" placeholder="المستخدم: editor"><input id="adminPass" type="password" placeholder="كلمة المرور: 1234">
+<button onclick="loginAdmin()">دخول لوحة التحكم</button>
+<div id="adminArea" class="hidden" style="margin-top:12px">
+<h3>نشر بحث جديد في الأرشيف:</h3>
+<p>هذا هو المكان الذي تنشر منه بعد أن يقول المحكم: البحث تمام.</p>
+<input id="pTitle" placeholder="عنوان البحث المنشور">
+<input id="pAuthor" placeholder="اسم الباحث">
+<select id="pSec"></select>
+<input id="pLink" placeholder="رابط ملف PDF المنشور">
+<button class="gold" onclick="publishPaper()">نشر في الأرشيف الآن</button>
+<h3 style="margin-top:14px">البحوث المرسلة:</h3><div id="adminList"></div>
+</div></div>
+
+<div class="card" id="contact"><h2>11 - التواصل</h2>
+<p>إيميل المجلة: info@alhikmah-journal.com | واتساب: +967 7XX XXX XXX</p>
+<input placeholder="اسمك"><input placeholder="إيميلك"><textarea placeholder="رسالتك"></textarea><button onclick="alert('تم إرسال رسالتك')">إرسال</button>
+</div>
+
+</div>
+<footer>© 2026 مجلة الحكمة الدولية للعلوم الإنسانية والاجتماعية - جميع الحقوق محفوظة</footer>
 <script>
-var depts=["العلوم الإسلامية والشريعة","اللغة العربية وآدابها","اللغات الأجنبية والترجمة","التربية وعلم النفس","العلوم الاجتماعية والإنسانية","التاريخ والحضارة الإسلامية","القانون والعلوم السياسية","الإدارة والاقتصاد والمحاسبة","العلوم الصحية والطبية","التمريض والصيدلة","الهندسة والتقنية","علوم الحاسوب وتقنية المعلومات","الرياضيات والفيزياء والكيمياء والأحياء","الزراعة والبيئة","الإعلام والاتصال"];
-var subs={
-"العلوم الإسلامية والشريعة":["فقه","أصول فقه","حديث","تفسير","عقيدة","دعوة","قراءات وتجويد","شريعة","أحوال شخصية","فقه مقارن","اقتصاد إسلامي"],
-"اللغة العربية وآدابها":["نحو وصرف","أدب عربي","بلاغة ونقد","لسانيات","أدب مقارن","شعر","نثر"],
-"اللغات الأجنبية والترجمة":["لغة إنجليزية","لغة فرنسية","لغة تركية","ترجمة","لغويات تطبيقية","أدب إنجليزي"],
-"التربية وعلم النفس":["علم نفس","علم نفس تربوي","مناهج وطرق تدريس","إدارة تربوية","تربية خاصة","تقنيات تعليم","إرشاد نفسي"],
-"العلوم الاجتماعية والإنسانية":["علم اجتماع","فلسفة","خدمة اجتماعية","أنثروبولوجيا","جغرافيا","علم نفس اجتماعي"],
-"التاريخ والحضارة الإسلامية":["تاريخ إسلامي","تاريخ حديث","حضارة إسلامية","آثار","تاريخ اليمن","تاريخ عربي"],
-"القانون والعلوم السياسية":["قانون عام","قانون خاص","قانون جنائي","قانون تجاري","قانون دولي","علوم سياسية","علاقات دولية","قانون دستوري"],
-"الإدارة والاقتصاد والمحاسبة":["إدارة أعمال","محاسبة","اقتصاد","تسويق","إدارة مالية","موارد بشرية","إدارة مشاريع","بنوك وتمويل"],
-"العلوم الصحية والطبية":["طب عام","طب أسنان","مختبرات طبية","أشعة","تخدير","علاج طبيعي","تغذية علاجية","صحة عامة","طب أطفال","طب نساء"],
-"التمريض والصيدلة":["تمريض","صيدلة","تمريض طوارئ","صيدلة سريرية","قبالة"],
-"الهندسة والتقنية":["هندسة مدنية","هندسة معمارية","هندسة كهربائية","هندسة ميكانيكية","هندسة اتصالات","هندسة شبكات","هندسة حاسوب","هندسة طبية","هندسة كيميائية","هندسة نفط","هندسة مساحة","هندسة بيئية"],
-"علوم الحاسوب وتقنية المعلومات":["علوم حاسوب","شبكات","ذكاء اصطناعي","أمن سيبراني","برمجة","نظم معلومات","هندسة برمجيات","تحليل بيانات"],
-"الرياضيات والفيزياء والكيمياء والأحياء":["رياضيات","فيزياء","كيمياء","أحياء","جيولوجيا","إحصاء","فيزياء طبية","كيمياء حيوية"],
-"الزراعة والبيئة":["زراعة","بيئة","موارد مائية","إنتاج نباتي","إنتاج حيواني","علوم أغذية","تربة ومياه"],
-"الإعلام والاتصال":["صحافة","إذاعة وتلفزيون","علاقات عامة","إعلام رقمي","إنتاج إعلامي","اتصال جماهيري"]
-};
-var dFees={"العلوم الإسلامية والشريعة":40,"اللغة العربية وآدابها":40,"اللغات الأجنبية والترجمة":50,"التربية وعلم النفس":50,"العلوم الاجتماعية والإنسانية":50,"التاريخ والحضارة الإسلامية":40,"القانون والعلوم السياسية":60,"الإدارة والاقتصاد والمحاسبة":60,"العلوم الصحية والطبية":80,"التمريض والصيدلة":70,"الهندسة والتقنية":80,"علوم الحاسوب وتقنية المعلومات":70,"الرياضيات والفيزياء والكيمياء والأحياء":60,"الزراعة والبيئة":50,"الإعلام والاتصال":50};
-var fees=JSON.parse(localStorage.getItem('hikma_fees')||'null')||dFees;
-var sel=document.getElementById('mainDept');depts.forEach(function(d){var o=document.createElement('option');o.text=d;sel.appendChild(o)});
-document.getElementById('deptsShow').innerHTML=depts.map(function(d){return '<div class="dept">'+d+'<br><span style="font-size:11px;color:#ffe27a">'+(subs[d]?subs[d].length:0)+' تخصص دقيق</span></div>'}).join('');
-var fb=document.getElementById('feesBox');depts.forEach(function(d,i){fb.innerHTML+='<label>رسوم '+d+' (دولار)</label><input id="fee_'+i+'" value="'+fees[d]+'">';});
-function updateSub(){var m=document.getElementById('mainDept').value;var s=document.getElementById('subDept');s.innerHTML='<option value="">اختر التخصص الدقيق</option>';if(subs[m])subs[m].forEach(function(x){var o=document.createElement('option');o.text=x;s.appendChild(o)});showFee();}
-function showFee(){var m=document.getElementById('mainDept').value;document.getElementById('feeShow').innerText=m?('رسوم النشر: '+fees[m]+' دولار - افتراضي، سيتم التأكيد بعد المراجعة'):'اختر التخصص لعرض الرسوم';}
-function getData(){return 'مجلة الحكمة - بحث جديد%0Aالاسم: '+document.getElementById('author').value+'%0Aالعنوان: '+document.getElementById('title').value+'%0Aالقسم: '+document.getElementById('mainDept').value+' - '+document.getElementById('subDept').value+'%0Aالرسوم: '+(fees[document.getElementById('mainDept').value]||'')+'%0Aواتساب: '+document.getElementById('phone').value+'%0Aايميل: '+document.getElementById('email').value+'%0Aرابط الملف: '+document.getElementById('link').value+'%0Aالملخص: '+document.getElementById('abstract').value+'%0Aالدفع: '+document.getElementById('payMethod').value+' - '+document.getElementById('payProof').value;}
-function sendWhats(){window.open('https://wa.me/967000000000?text='+getData(),'_blank');document.getElementById('sendResult').innerText='تم تجهيز رسالة الواتساب';}
-function sendMail(){window.location.href='mailto:alhikmajournal@gmail.com?subject=بحث جديد&body='+getData();}
-var members=JSON.parse(localStorage.getItem('hikma_members')||'[]');
-var demoPapers=[{title:'بحث تجريبي - هندسة اتصالات',spec:'هندسة اتصالات',author:'باحث تجريبي',abs:'ملخص تجريبي'}];
-function renderMembers(){var h='';members.forEach(function(m,i){h+='<div class="card"><b>'+m.name+'</b> - '+m.spec+'<br>يوزر: '+m.user+' | واتساب: '+m.phone+'<br><button class="r" onclick="delMember('+i+')">حذف المحكم</button></div>'});document.getElementById('membersList').innerHTML=h||'<p class="small">لا يوجد أعضاء بعد.</p>';document.getElementById('adminMembers').innerHTML=h;}
-function addMember(){var m={name:document.getElementById('mName').value,spec:document.getElementById('mSpec').value,email:document.getElementById('mEmail').value,phone:document.getElementById('mPhone').value,user:document.getElementById('mUser').value,pass:document.getElementById('mPass').value};if(!m.name||!m.user){alert('اكتب اسم المحكم ويوزره');return}members.push(m);localStorage.setItem('hikma_members',JSON.stringify(members));renderMembers();var msg='أهلا '+m.name+'، تمت إضافتك محكم في مجلة الحكمة، تخصص '+m.spec+'، يوزرك: '+m.user+'، كلمتك: '+m.pass;document.getElementById('inviteBox').innerHTML='<div class="card"><b>رسالة الدعوة جاهزة:</b><br>'+msg+'<br><button onclick="window.open(\'https://wa.me/967'+m.phone+'?text='+encodeURIComponent(msg)+'\',\'_blank\')">إرسال واتساب للمحكم</button></div>';}
-function delMember(i){members.splice(i,1);localStorage.setItem('hikma_members',JSON.stringify(members));renderMembers();}
-function saveChief(){var n=document.getElementById('aChiefName').value,s=document.getElementById('aChiefSpec').value,b=document.getElementById('aChiefBio').value;localStorage.setItem('hikma_chief',JSON.stringify({n:n,s:s,b:b}));applyChief();alert('تم حفظ رئيس التحرير');}
-function deleteChief(){localStorage.removeItem('hikma_chief');document.getElementById('chiefName').innerText='سيتم التحديث قريبا';document.getElementById('chiefTop').innerText='سيتم التحديث قريبا';alert('تم حذف رئيس التحرير');}
-function applyChief(){var d=JSON.parse(localStorage.getItem('hikma_chief')||'null');if(!d)return;document.getElementById('chiefName').innerText=d.n;document.getElementById('chiefTop').innerText=d.n;document.getElementById('chiefSpec').innerText=d.s;document.getElementById('chiefBio').innerText=d.b;}
-function saveFeesDates(){depts.forEach(function(d,i){fees[d]=document.getElementById('fee_'+i).value});localStorage.setItem('hikma_fees',JSON.stringify(fees));var pd=document.getElementById('aPublish').value,dl=document.getElementById('aDeadline').value;if(pd){document.getElementById('pubText').innerText=pd;startCount(pd)}if(dl)document.getElementById('deadText').innerText=dl;alert('تم حفظ الرسوم والمواعيد');}
-function startCount(ds){var t=new Date(ds).getTime();setInterval(function(){var diff=t-new Date().getTime();if(diff<0){document.getElementById('countdown').innerText='تم إغلاق استلام البحوث';return}var d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),mi=Math.floor(diff%3600000/60000);document.getElementById('countdown').innerText='باقي: '+d+' يوم - '+h+' ساعة - '+mi+' دقيقة';},1000);}
-function chiefLogin(){if(document.getElementById('chiefUser').value==='ahmed'&&document.getElementById('chiefPass').value==='hikma2026'){document.getElementById('chiefPanels').style.display='block';document.getElementById('chiefLoginBox').style.display='none';}else{document.getElementById('chiefMsg').innerText='اليوزر او كلمة السر غلط';}}
-function reviewerLogin(){var u=document.getElementById('revUser').value,p=document.getElementById('revPass').value;var m=null;members.forEach(function(x){if(x.user===u&&x.pass===p)m=x});if(!m){document.getElementById('reviewerArea').innerHTML='<p style="color:red">اليوزر او كلمة السر غلط</p>';return}var papers=demoPapers.filter(function(x){return x.spec===m.spec});var h='<div class="card"><b>أهلا '+m.name+' - تخصصك: '+m.spec+'</b><br>هذي فقط بحوث تخصصك:</div>';if(!papers.length)h+='<p class="small">لا يوجد بحوث حاليا في تخصصك.</p>';papers.forEach(function(pp){h+='<div class="card"><b>'+pp.title+'</b><br>الباحث: '+pp.author+'<br>'+pp.abs+'<br><button class="gr" onclick="decide(this,\'مقبول\')">قبول البحث</button><button class="r" onclick="decide(this,\'مرفوض\')">رفض البحث</button><button class="g" onclick="decide(this,\'يحتاج تعديل\')">طلب تعديل</button><p class="small result"></p></div>'});document.getElementById('reviewerArea').innerHTML=h;}
-function decide(btn,txt){btn.parentElement.querySelector('.result').innerText='تم تسجيل قرارك: '+txt;}
-renderMembers();applyChief();
+const sections=[
+["التربية","المناهج وطرق التدريس، أصول التربية، الإدارة التربوية والتخطيط، علم النفس التربوي، تكنولوجيا التعليم، التربية الخاصة، رياض الأطفال، التربية المقارنة، الإرشاد التربوي، القياس والتقويم",80,180],
+["اللغة العربية وآدابها","النحو والصرف، البلاغة والنقد، الأدب القديم، الأدب الحديث، اللسانيات العربية، الأدب المقارن، تعليم اللغة العربية",70,160],
+["الدراسات الإسلامية","القرآن الكريم وعلومه، الحديث الشريف وعلومه، الفقه وأصول الفقه، العقيدة والتوحيد، الدعوة والثقافة الإسلامية، التفسير",70,160],
+["القانون","القانون العام، القانون الخاص، القانون الدولي، القانون الجنائي، القانون التجاري، القانون الدستوري، الشريعة والقانون، حقوق الإنسان",90,200],
+["العلوم الاجتماعية","علم الاجتماع، الخدمة الاجتماعية، الأنثروبولوجيا، علم السكان، التنمية الاجتماعية",80,180],
+["العلوم السياسية","العلاقات الدولية، النظم السياسية، السياسة المقارنة، الفكر السياسي، الإدارة العامة والسياسات العامة",80,180],
+["الاقتصاد وإدارة الأعمال","الاقتصاد العام، المحاسبة، إدارة الأعمال، التسويق، التمويل والاستثمار، الاقتصاد الإسلامي، التجارة الإلكترونية، ريادة الأعمال",90,200],
+["التاريخ والجغرافيا","التاريخ الإسلامي، التاريخ الحديث والمعاصر، التاريخ القديم، الجغرافيا البشرية، الجغرافيا الطبيعية، نظم المعلومات الجغرافية",70,160],
+["الفلسفة","الفلسفة الإسلامية، فلسفة العلوم، المنطق، الأخلاق، فلسفة الدين، الفكر العربي",70,160],
+["الإعلام والاتصال","الصحافة، العلاقات العامة، الإذاعة والتلفزيون، الإعلام الرقمي، الاتصال الجماهيري، الإعلان",80,180],
+["علم النفس","علم النفس العام، علم النفس التربوي، الإرشاد النفسي، الصحة النفسية، علم النفس الاجتماعي، علم نفس الطفل",80,180],
+["الآثار والمتاحف","الآثار الإسلامية، الآثار القديمة، الترميم والصيانة، إدارة المتاحف، التراث الثقافي",70,160],
+["اللغات الأجنبية","اللغة الإنجليزية وآدابها، الترجمة، اللسانيات التطبيقية، تعليم اللغات، الأدب الإنجليزي",80,180],
+["دراسات المرأة والأسرة والطفل","قضايا الأسرة، دراسات المرأة، الطفولة، التنشئة الاجتماعية",70,160],
+["العلوم الإنسانية العامة والدراسات البينية","الدراسات الثقافية، الدراسات البينية، الحضارة، التراث، الفنون",70,160]
+];
+let papers=JSON.parse(localStorage.getItem('hikmah_papers')||'[]');
+let published=JSON.parse(localStorage.getItem('hikmah_published')||'[]');
+function renderSections(){
+let g=document.getElementById('sectionsGrid'),f=document.getElementById('feesBody'),s=document.getElementById('aSec'),p=document.getElementById('pSec');
+g.innerHTML='';f.innerHTML='';s.innerHTML='<option value="">اختر القسم</option>';p.innerHTML='<option value="">اختر القسم</option>';
+sections.forEach((x,i)=>{g.innerHTML+=`<div class="box"><b>${i+1} - ${x[0]}</b><br><small>${x[1]}</small><br><span class="tag">تحكيم ${x[2]}$ - نشر ${x[3]}$</span></div>`;f.innerHTML+=`<tr><td>${x[0]}</td><td>${x[2]}$</td><td>${x[3]}$</td></tr>`;s.innerHTML+=`<option>${x[0]}</option>`;p.innerHTML+=`<option>${x[0]}</option>`;});
+}
+function submitPaper(e){e.preventDefault();let p={name:aName.value,title:aTitle.value,sec:aSec.value,spec:aSpec.value,abs:aAbs.value,link:aLink.value,wa:aWa.value,mail:aMail.value,status:'بانتظار التحكيم'};papers.push(p);localStorage.setItem('hikmah_papers',JSON.stringify(papers));document.getElementById('submitMsg').innerHTML='<div class="ok">تم إرسال بحثك بنجاح، وسيتم تحكيمه خلال 14-21 يوم.</div>';e.target.reset();renderAll();}
+function loginReviewer(){if(revUser.value=='reviewer'&&revPass.value=='1234'){revArea.classList.remove('hidden');renderAll();}else alert('بيانات خاطئة');}
+function loginAdmin(){if(adminUser.value=='editor'&&adminPass.value=='1234'){adminArea.classList.remove('hidden');renderAll();}else alert('بيانات خاطئة');}
+function publishPaper(){if(!pTitle.value||!pLink.value) return alert('اكتب العنوان ورابط PDF');published.push({title:pTitle.value,author:pAuthor.value,sec:pSec.value,link:pLink.value});localStorage.setItem('hikmah_published',JSON.stringify(published));pTitle.value='';pAuthor.value='';pLink.value='';renderAll();alert('تم النشر في الأرشيف');}
+function renderAll(){
+let rl=document.getElementById('revList'),al=document.getElementById('adminList'),ar=document.getElementById('archiveList');
+rl.innerHTML=papers.length?papers.map((p,i)=>`<div class="box"><b>${p.title}</b> - ${p.name} - ${p.sec} - ${p.spec}<br><small>${p.abs}</small><br><a class="btn" href="${p.link}" target="_blank">فتح الملف</a> <button onclick="papers[${i}].status='مقبول - جاهز للنشر';localStorage.setItem('hikmah_papers',JSON.stringify(papers));renderAll()">مقبول</button> <button onclick="papers[${i}].status='يحتاج تعديل';localStorage.setItem('hikmah_papers',JSON.stringify(papers));renderAll()">تعديل</button> <button onclick="papers[${i}].status='مرفوض';localStorage.setItem('hikmah_papers',JSON.stringify(papers));renderAll()">رفض</button> <b>${p.status}</b></div>`).join(''):'لا توجد بحوث الآن';
+al.innerHTML=papers.length?papers.map(p=>`<div class="box"><b>${p.title}</b> - ${p.name} - ${p.sec} - <b>${p.status}</b></div>`).join(''):'لا توجد بحوث مرسلة';
+ar.innerHTML=published.length?published.map(p=>`<div class="box"><b>${p.title}</b><br>الباحث: ${p.author} | القسم: ${p.sec}<br><a class="btn" href="${p.link}" target="_blank">تحميل PDF</a></div>`).join(''):'';
+document.getElementById('emptyArchive').style.display=published.length?'none':'block';
+}
+renderSections();renderAll();
 </script>
 </body>
 </html>
